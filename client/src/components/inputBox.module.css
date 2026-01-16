@@ -1,0 +1,24 @@
+.inputContainer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 10px solid purple;
+    border-radius: 40px;
+    padding: 1rem;
+    margin-top: 2rem;
+    gap: 1rem;
+}
+
+.textArea{
+    flex: 1;
+    resize: none;
+    border-radius: 20px;
+    font-size: 1rem;
+    line-height: 1.25rem;
+    overflow-y: auto;
+    max-height: calc(1.25rem * 8);
+}
+
+.sendButton{
+    border-radius: 40px;
+}

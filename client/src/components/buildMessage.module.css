@@ -1,0 +1,29 @@
+.containerSender{
+    margin-left: auto;
+    display: flex;
+    width: 75%;
+    flex-direction: column;
+    align-items: end;
+    padding: 1rem;
+    /* border: 10px solid rgb(0, 128, 43); */
+}
+
+.containerOther{
+    margin-right: auto;
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 1rem;
+    /* border: 10px dashed rgb(255, 218, 8); */
+}
+
+.message{
+    padding: 1rem 2rem;
+    margin: 1rem 2rem;
+    border: 5px, solid, teal;
+    border-radius: 100px;
+}
+
+
+
