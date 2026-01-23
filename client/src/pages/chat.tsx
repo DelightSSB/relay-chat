@@ -4,34 +4,41 @@ import styles from "./chat.module.css";
 import TextInput from "../components/chat/inputBox";
 import { useState } from "react";
 import messages from "./messages";
+import io from "socket.io-client";
 
 /* Chat object structure?
 chatId: number
-allUsersInChat: [userIDs]
-messages: [
+allUsersInChat: [{
+userIDs: number,
+profilePic: profilePictureURL
+}]
+messages: [{
 message: string
 sender: number (userID)
-]
+}]
 all senderID will be an ID in the allUsersInChat array
 if it isn't (a user was removed or left) then use a default picture
 you could get the profilePicture by doing the sender.getProfilePicture
 */
 
-/* In the future, the Chat() will take in the activeChatID, retrieve the message
-array from the database (via the server) then build the chat area via BuildMessage()*/
-
+/* In the future, the Chat() will take in the activeChatID, retrieve the entire chat object from the database,
+use buildMessage(chat.messages) to build the messages, the be allowed to read the chat object for anything else*/
+const socket = io("localhost:3000");
 const Chat = () => {
+
+
   //Text area input logic
   const [message, setMessage] = useState("");
   const handleInputChange = (value: string) => {
     setMessage(value);
   };
 
+  //Maybe move handleSend() logic to a custom hook later?
   const handleSend = () => {
     if (!message.trim()) {
       return;
     }
-    console.log("sending:", message);
+    socket.emit("send-message", message);
     setMessage("");
   };
 

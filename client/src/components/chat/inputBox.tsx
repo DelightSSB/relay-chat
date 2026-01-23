@@ -13,7 +13,7 @@ const lineHeight = 16;
 const TextInput = ({ value, onChange, onSend }: props) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  //Code to allow for the textArea to resize itself (up to 8 lines) when it overflows
+  //Code to allow for the textArea to resize itself (up to 8 lines) when it overflows (odd concept to learn)
   const handleChange = (v: string) => {
     onChange(v);
 
@@ -27,6 +27,8 @@ const TextInput = ({ value, onChange, onSend }: props) => {
     el.style.height = `${Math.min(el.scrollHeight, maxHeight)}px`;
   };
 
+
+  
   return (
     <div className={styles.inputContainer}>
       <textarea
