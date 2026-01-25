@@ -1,6 +1,7 @@
 import app from './app.js'; 
 import {createServer} from 'http';
 import {Server} from 'socket.io';
+import socketSetup from './sockets/index.js';
 
 const server = createServer(app);
 const io = new Server(server,{
@@ -9,6 +10,7 @@ const io = new Server(server,{
         methods: ["GET", "POST"]
     }
 });
+socketSetup(io);
 
 server.listen(3000, () => {
     console.log(`Server is alive and well :)`)
