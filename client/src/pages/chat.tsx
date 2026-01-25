@@ -2,8 +2,7 @@ import BuildMessage from "../components/chat/buildMessage";
 import zelda from "../assets/zelda.jpg";
 import styles from "./chat.module.css";
 import TextInput from "../components/chat/inputBox";
-import { useState } from "react";
-import messages from "./messages";
+import { useState, useEffect } from "react";
 import io from "socket.io-client";
 
 /* Chat object structure?
@@ -25,9 +24,10 @@ you could get the profilePicture by doing the sender.getProfilePicture
 use buildMessage(chat.messages) to build the messages, the be allowed to read the chat object for anything else*/
 const socket = io("localhost:3000");
 const Chat = () => {
-
-
   //Text area input logic
+  const [chatMessages, setChatMessages] = useState([
+    { message: "Hello World", sender: "server" },
+  ]);
   const [message, setMessage] = useState("");
   const handleInputChange = (value: string) => {
     setMessage(value);
@@ -38,9 +38,26 @@ const Chat = () => {
     if (!message.trim()) {
       return;
     }
-    socket.emit("send-message", message);
+    const newMessage = {
+      message: message,
+      sender: socket.id,
+    };
+    socket.emit("send-message", newMessage);
     setMessage("");
   };
+
+  useEffect(() => {
+    socket.on(
+      "received-message",
+      (data: { message: string; sender: string }) => {
+        setChatMessages((prev) => [...prev, data]);
+      },
+    );
+
+    return () => {
+      socket.off('received-message');
+    }
+  }, [socket]);
 
   return (
     <div className={styles.chatPage}>
@@ -48,17 +65,8 @@ const Chat = () => {
       <div className={styles.chatLog}>
         {/* Later this will run a for each loop of the messages array
             then run BuildMessage(message) */}
-            {messages.map((msg, index) => (
-              <BuildMessage
-                key={index}
-                message={msg.message}
-                profilePic={zelda}
-                isSender={index % 2 === 0}
-              />
-            ))}
-
         <BuildMessage
-          message="Hello World"
+          message="Test message 1."
           profilePic={zelda}
           isSender={false}
         />
@@ -67,6 +75,14 @@ const Chat = () => {
           profilePic={zelda}
           isSender={true}
         />
+        {chatMessages.map((msg, index) => (
+          <BuildMessage
+            key={index}
+            message={msg.message}
+            profilePic={zelda}
+            isSender={msg.sender === socket.id ? true : false}
+          />
+        ))}
       </div>
       <TextInput
         value={message}
