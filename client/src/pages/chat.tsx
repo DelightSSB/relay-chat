@@ -1,8 +1,9 @@
 import BuildMessage from "../components/chat/buildMessage";
 import zelda from "../assets/zelda.jpg";
+import wattson from "../assets/wattson.jpg";
 import styles from "./chat.module.css";
 import TextInput from "../components/chat/inputBox";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import io from "socket.io-client";
 
 /* Chat object structure?
@@ -17,7 +18,8 @@ sender: number (userID)
 }]
 all senderID will be an ID in the allUsersInChat array
 if it isn't (a user was removed or left) then use a default picture
-you could get the profilePicture by doing the sender.getProfilePicture
+you could get the profilePicture finding the userID that matches senderID in allUsersInChat array
+then getting the profile pic property
 */
 
 /* In the future, the Chat() will take in the activeChatID, retrieve the entire chat object from the database,
@@ -53,16 +55,22 @@ const Chat = () => {
         setChatMessages((prev) => [...prev, data]);
       },
     );
-
     return () => {
-      socket.off('received-message');
-    }
+      socket.off("received-message");
+    };
   }, [socket]);
+  
+  //Auto scroll to bottom when new message is added
+  const chatLogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!chatLogRef.current) return;
+    chatLogRef.current.scrollTop = chatLogRef.current.scrollHeight;
+  });
 
   return (
     <div className={styles.chatPage}>
       <h1>Relay-Chat</h1>
-      <div className={styles.chatLog}>
+      <div className={styles.chatLog} ref={chatLogRef}>
         {/* Later this will run a for each loop of the messages array
             then run BuildMessage(message) */}
         <BuildMessage
@@ -71,15 +79,15 @@ const Chat = () => {
           isSender={false}
         />
         <BuildMessage
-          message="Omg hello world! This is zelda and I am so excited to meet you all! How are you!"
-          profilePic={zelda}
+          message="Omg hello world! This is Wattson and I am so excited to meet you all! How are you!"
+          profilePic={wattson}
           isSender={true}
         />
         {chatMessages.map((msg, index) => (
           <BuildMessage
             key={index}
             message={msg.message}
-            profilePic={zelda}
+            profilePic={msg.sender === socket.id ? wattson : zelda}
             isSender={msg.sender === socket.id ? true : false}
           />
         ))}

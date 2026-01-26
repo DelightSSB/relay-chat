@@ -38,6 +38,10 @@ const TextInput = ({ value, onChange, onSend }: props) => {
         onChange={(e) => handleChange(e.target.value)}
         rows={1}
         placeholder="Type a message…"
+        onKeyDown={(e) => {if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          onSend();
+        }}}
       />
       <button className={styles.sendButton} onClick={onSend}>
         Send
