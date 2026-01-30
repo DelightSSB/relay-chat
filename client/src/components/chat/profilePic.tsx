@@ -4,7 +4,7 @@ type props = {profilePic: string}
 
 const ProfilePic = ({profilePic}: props)=>{
     return(
-            <img src={profilePic} alt="zelda" className={styles.pic} />
+            <img src={profilePic} alt='profile picture' className={styles.pic} />
     )
 }
 

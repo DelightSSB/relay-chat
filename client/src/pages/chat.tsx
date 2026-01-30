@@ -6,23 +6,32 @@ import TextInput from "../components/chat/inputBox";
 import { useState, useEffect, useRef } from "react";
 import io from "socket.io-client";
 
-/* Chat object structure?
-chatId: number
-allUsersInChat: [{
-userIDs: number,
-profilePic: profilePictureURL
-}]
-messages: [{
-message: string
-sender: number (userID)
-}]
-all senderID will be an ID in the allUsersInChat array
-if it isn't (a user was removed or left) then use a default picture
-you could get the profilePicture finding the userID that matches senderID in allUsersInChat array
-then getting the profile pic property
+/* Data Structure:
+Chats, messages, and users will be stored in their own collections in MongoDB. 
+This allows for optimization especially with storing larger chats and not having to store a lot of the same avatarURL
+
+Chat{
+members: [array of user references],],
+chatPictureURL: string , <-- in 1to1 displays other persons avatar, in groups dispays selected group pic or default
+lastMessage: string, <-- for sidebar preview
+lastMessageAt: Date, <-- for sorting chats be most recent
+}
+
+Users{
+displayName: string, <-- required
+avatarURL: string, <-- starts as null
+}
+
+Messages{
+chatId: reference to chatID. Use .populate to match this ID with chat object
+senderId: reference to userID. Use .populate to match this ID with user object
+messageText: string, <-- the individual message itself
+}
+
+Chats, Users, and Messages will are mongoose models with timestamps enabled
 */
 
-/* In the future, the Chat() will take in the activeChatID, retrieve the entire chat object from the database,
+/* In the future, the Chat() will take in the activeChatID and use it to retrieve the chat and messages object with their users.
 use buildMessage(chat.messages) to build the messages, the be allowed to read the chat object for anything else*/
 const socket = io("localhost:3000");
 const Chat = () => {
@@ -42,7 +51,7 @@ const Chat = () => {
     }
     const newMessage = {
       message: message,
-      sender: socket.id,
+      sender: socket.id, //TODO: change later to senderID
     };
     socket.emit("send-message", newMessage);
     setMessage("");
