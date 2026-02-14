@@ -38,7 +38,9 @@ const Chat = () => {
   //Text area input logic
   const [chatMessages, setChatMessages] = useState([
     { message: "Hello World", sender: "server" },
+    { message: 'Test Message 1', sender: 'server' },
   ]);
+
   const [message, setMessage] = useState("");
   const handleInputChange = (value: string) => {
     setMessage(value);
@@ -82,11 +84,6 @@ const Chat = () => {
       <div className={styles.chatLog} ref={chatLogRef}>
         {/* Later this will run a for each loop of the messages array
             then run BuildMessage(message) */}
-        <BuildMessage
-          message="Test message 1."
-          profilePic={zelda}
-          isSender={false}
-        />
         <BuildMessage
           message="Omg hello world! This is Wattson and I am so excited to meet you all! How are you!"
           profilePic={wattson}

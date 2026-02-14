@@ -1,0 +1,33 @@
+.container{
+    display: flex;
+    flex-direction: column;
+    margin: .5rem;
+    border: 4px, solid, rgb(0, 94, 23);
+    width: 90%;
+    
+}
+
+.title{
+    display: flex;
+    align-items: center;
+    padding: 0rem;
+}
+.pic{
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 100%;
+    padding: .5rem;
+}
+
+.lastMessage{
+    max-width: 90%;
+    font-size: small;
+    color: rgb(255, 255, 255, 0.7);
+    align-self: flex-start;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* TODO: Change text size and color to faded grey (or something similar) */
